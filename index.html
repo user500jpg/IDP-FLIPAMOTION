@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learn Animation Step by Step</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef1f4;
+      margin: 0;
+    }
+
+    header {
+      background: #1f2933;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    section {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      display: block;
+      margin-bottom: 10px;
+      background: white;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px 5px 5px 0;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .box {
+      width: 50px;
+      height: 50px;
+      background: #ef4444;
+      position: relative;
+      margin-top: 10px;
+    }
+
+    @keyframes tweenMove {
+      from { left: 0; }
+      to { left: 300px; }
+    }
+
+    .quiz-question {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Learn 2D Animation & Tweening</h1>
+  <p>Step-by-step learning with practice, quiz, and challenges</p>
+</header>
+
+<section>
+  <h2>Step 1: What is Flipbook Animation?</h2>
+  <p>
+    Flipbook animation is made by drawing each frame separately.
+    When these frames play quickly, the drawings appear to move.
+  </p>
+</section>
+
+<section>
+  <h2>Step 2: Draw Your Frames</h2>
+  <p>
+    Draw something simple. Save each drawing as one frame.
+    Small changes between frames create motion.
+  </p>
+
+  <canvas id="canvas" width="300" height="300"></canvas>
+
+  <button onclick="saveFrame()">Save Frame</button>
+  <button onclick="clearCanvas()">Clear</button>
+</section>
+
+<section>
+  <h2>Step 3: Play Your Flipbook</h2>
+  <button onclick="playAnimation()">Play Animation</button>
+</section>
+
+<section>
+  <h2>Step 4: What is Tweening?</h2>
+  <p>
+    Tweening is when software creates smooth movement between two keyframes.
+    This is commonly used in apps like Alight Motion.
+  </p>
+</section>
+
+<section>
+  <h2>Step 5: Try Tweening</h2>
+  <button onclick="startTween()">Start Tween</button>
+  <div class="box" id="box"></div>
+</section>
+
+<section>
+  <h2>Quick Quiz</h2>
+
+  <div class="quiz-question">
+    <p>1. What does flipbook animation use?</p>
+    <button onclick="checkAnswer(true)">Frames drawn one by one</button>
+    <button onclick="checkAnswer(false)">Only keyframes</button>
+  </div>
+
+  <div class="quiz-question">
+    <p>2. What is tweening?</p>
+    <button onclick="checkAnswer(true)">Smooth movement between keyframes</button>
+    <button onclick="checkAnswer(false)">Drawing every frame manually</button>
+  </div>
+</section>
+
+<section>
+  <h2>Challenge Task</h2>
+  <p>
+    Create a short animation where:
+  </p>
+  <ul>
+    <li>You draw at least 3 flipbook frames</li>
+    <li>The object moves slightly in each frame</li>
+    <li>You play the animation smoothly</li>
+  </ul>
+  <p>
+    Bonus: Change the speed of the animation to see how timing affects motion.
+  </p>
+</section>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  let drawing = false;
+  let frames = [];
+
+  canvas.addEventListener("mousedown", () => drawing = true);
+  canvas.addEventListener("mouseup", () => drawing = false);
+  canvas.addEventListener("mousemove", draw);
+
+  function draw(e) {
+    if (!drawing) return;
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.arc(e.offsetX, e.offsetY, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function saveFrame() {
+    frames.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    alert("Frame saved!");
+  }
+
+  function playAnimation() {
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i >= frames.length) {
+        clearInterval(interval);
+        return;
+      }
+      ctx.putImageData(frames[i], 0, 0);
+      i++;
+    }, 200);
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function startTween() {
+    const box = document.getElementById("box");
+    box.style.animation = "tweenMove 2s linear forwards";
+  }
+
+  function checkAnswer(correct) {
+    if (correct) {
+      alert("Correct!");
+    } else {
+      alert("Try again.");
+    }
+  }
+</script>
+
+</body>
+</html>
